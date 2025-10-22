@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - El Huerto de Plata</title>
+    <link rel="stylesheet" href="quiz_shampoo_css.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 El Huerto de Plata</h1>
+            <p class="subtitle">Descubre tu shampoo ideal</p>
+        </header>
+
+        <div class="quiz-container" id="quizContainer">
+            <!-- Pregunta 1: Edad -->
+            <div class="question-card active" data-question="1">
+                <h2>¿Quién usará el shampoo?</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="niño" onclick="selectOption(this, 'edad')">
+                        <span class="icon">👶</span>
+                        <span>Niño/a</span>
+                    </button>
+                    <button class="option-btn" data-value="adulto" onclick="selectOption(this, 'edad')">
+                        <span class="icon">👤</span>
+                        <span>Adulto/a</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pregunta 2: Género -->
+            <div class="question-card" data-question="2">
+                <h2>¿Cuál es tu género?</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="mujer" onclick="selectOption(this, 'genero')">
+                        <span class="icon">👩</span>
+                        <span>Mujer</span>
+                    </button>
+                    <button class="option-btn" data-value="hombre" onclick="selectOption(this, 'genero')">
+                        <span class="icon">👨</span>
+                        <span>Hombre</span>
+                    </button>
+                    <button class="option-btn" data-value="unisex" onclick="selectOption(this, 'genero')">
+                        <span class="icon">⚧</span>
+                        <span>Prefiero no especificar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pregunta 3: Objetivo -->
+            <div class="question-card" data-question="3">
+                <h2>¿Cuál es tu principal objetivo?</h2>
+                <div class="options options-grid">
+                    <button class="option-btn" data-value="aclarar" onclick="selectOption(this, 'objetivo')">
+                        <span class="icon">✨</span>
+                        <span>Aclarar y dar brillo</span>
+                    </button>
+                    <button class="option-btn" data-value="caida" onclick="selectOption(this, 'objetivo')">
+                        <span class="icon">🛡️</span>
+                        <span>Detener caída</span>
+                    </button>
+                    <button class="option-btn" data-value="crecimiento" onclick="selectOption(this, 'objetivo')">
+                        <span class="icon">📈</span>
+                        <span>Estimular crecimiento</span>
+                    </button>
+                    <button class="option-btn" data-value="ambas" onclick="selectOption(this, 'objetivo')">
+                        <span class="icon">💪</span>
+                        <span>Detener caída + crecimiento</span>
+                    </button>
+                    <button class="option-btn" data-value="grasa" onclick="selectOption(this, 'objetivo')">
+                        <span class="icon">💧</span>
+                        <span>Controlar grasa</span>
+                    </button>
+                    <button class="option-btn" data-value="hidratacion" onclick="selectOption(this, 'objetivo')">
+                        <span class="icon">💦</span>
+                        <span>Hidratar cabello seco</span>
+                    </button>
+                    <button class="option-btn" data-value="reparacion" onclick="selectOption(this, 'objetivo')">
+                        <span class="icon">🔧</span>
+                        <span>Reparar daño severo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pregunta 4: Tipo de cabello -->
+            <div class="question-card" data-question="4">
+                <h2>¿Qué tipo de cabello tienes?</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="lacio" onclick="selectOption(this, 'tipo')">
+                        <span class="icon">━</span>
+                        <span>Lacio</span>
+                    </button>
+                    <button class="option-btn" data-value="ondulado" onclick="selectOption(this, 'tipo')">
+                        <span class="icon">〰️</span>
+                        <span>Ondulado</span>
+                    </button>
+                    <button class="option-btn" data-value="rizo" onclick="selectOption(this, 'tipo')">
+                        <span class="icon">🌀</span>
+                        <span>Rizado/Chino</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pregunta 5: Cuero cabelludo -->
+            <div class="question-card" data-question="5">
+                <h2>¿Cómo es tu cuero cabelludo?</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="graso" onclick="selectOption(this, 'cuero')">
+                        <span class="icon">💧</span>
+                        <span>Graso (se ensucia rápido)</span>
+                    </button>
+                    <button class="option-btn" data-value="normal" onclick="selectOption(this, 'cuero')">
+                        <span class="icon">✅</span>
+                        <span>Normal (equilibrado)</span>
+                    </button>
+                    <button class="option-btn" data-value="seco" onclick="selectOption(this, 'cuero')">
+                        <span class="icon">🏜️</span>
+                        <span>Seco (con caspa o resequedad)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pregunta 6: Procesos -->
+            <div class="question-card" data-question="6">
+                <h2>¿Qué procesos has aplicado en tu cabello?</h2>
+                <p class="helper-text">(Puedes seleccionar varios)</p>
+                <div class="options options-grid">
+                    <button class="option-btn multi" data-value="tinte" onclick="selectMultipleOption(this, 'procesos')">
+                        <span class="icon">🎨</span>
+                        <span>Tinte</span>
+                    </button>
+                    <button class="option-btn multi" data-value="decoloracion" onclick="selectMultipleOption(this, 'procesos')">
+                        <span class="icon">⚡</span>
+                        <span>Decoloración</span>
+                    </button>
+                    <button class="option-btn multi" data-value="calor" onclick="selectMultipleOption(this, 'procesos')">
+                        <span class="icon">🔥</span>
+                        <span>Plancha/Secador frecuente</span>
+                    </button>
+                    <button class="option-btn multi" data-value="alisados" onclick="selectMultipleOption(this, 'procesos')">
+                        <span class="icon">💇</span>
+                        <span>Alisados/Permanentes</span>
+                    </button>
+                    <button class="option-btn multi" data-value="natural" onclick="selectMultipleOption(this, 'procesos')">
+                        <span class="icon">🌱</span>
+                        <span>Natural (sin procesos)</span>
+                    </button>
+                </div>
+                <button class="next-btn" onclick="nextQuestion()">Continuar</button>
+            </div>
+
+            <!-- Pregunta 7: Casos especiales -->
+            <div class="question-card" data-question="7">
+                <h2>¿Tienes alguna de estas condiciones?</h2>
+                <p class="helper-text">(Puedes seleccionar varios o ninguno)</p>
+                <div class="options options-grid">
+                    <button class="option-btn multi" data-value="alopecia" onclick="selectMultipleOption(this, 'casos_especiales')">
+                        <span class="icon">⚠️</span>
+                        <span>Alopecia/Calvicie</span>
+                    </button>
+                    <button class="option-btn multi" data-value="posparto" onclick="selectMultipleOption(this, 'casos_especiales')">
+                        <span class="icon">👶</span>
+                        <span>Post-parto</span>
+                    </button>
+                    <button class="option-btn multi" data-value="tiroides" onclick="selectMultipleOption(this, 'casos_especiales')">
+                        <span class="icon">🏥</span>
+                        <span>Problemas de tiroides</span>
+                    </button>
+                    <button class="option-btn multi" data-value="postcovid" onclick="selectMultipleOption(this, 'casos_especiales')">
+                        <span class="icon">🦠</span>
+                        <span>Post-COVID</span>
+                    </button>
+                    <button class="option-btn multi" data-value="dialisis" onclick="selectMultipleOption(this, 'casos_especiales')">
+                        <span class="icon">💉</span>
+                        <span>Diálisis</span>
+                    </button>
+                    <button class="option-btn multi" data-value="quimio" onclick="selectMultipleOption(this, 'casos_especiales')">
+                        <span class="icon">🎗️</span>
+                        <span>Quimioterapia</span>
+                    </button>
+                    <button class="option-btn multi" data-value="ninguno" onclick="selectMultipleOption(this, 'casos_especiales')">
+                        <span class="icon">✅</span>
+                        <span>Ninguna</span>
+                    </button>
+                </div>
+                <button class="next-btn" onclick="nextQuestion()">Continuar</button>
+            </div>
+
+            <!-- Pregunta 8: Frecuencia -->
+            <div class="question-card" data-question="8">
+                <h2>¿Con qué frecuencia lavas tu cabello?</h2>
+                <div class="options">
+                    <button class="option-btn" data-value="diario" onclick="selectOption(this, 'frecuencia')">
+                        <span class="icon">📅</span>
+                        <span>Diario</span>
+                    </button>
+                    <button class="option-btn" data-value="2-3x_sem" onclick="selectOption(this, 'frecuencia')">
+                        <span class="icon">📆</span>
+                        <span>2-3 veces por semana</span>
+                    </button>
+                    <button class="option-btn" data-value="semanal_menos" onclick="selectOption(this, 'frecuencia')">
+                        <span class="icon">📋</span>
+                        <span>Semanal o menos</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resultado -->
+            <div class="question-card result-card" data-question="result">
+                <h2>✨ Tu recomendación personalizada</h2>
+                <div class="result-content" id="resultContent">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+                <button class="restart-btn" onclick="restartQuiz()">Hacer quiz de nuevo</button>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText">Pregunta 1 de 8</p>
+    </div>
+
+    <script src="quiz_shampoo_js.js"></script>
+</body>
+</html>
